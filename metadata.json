@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Wealth",
+  "description": "AI-driven multi-asset financial advisor for global stocks, crypto, multi-currency accounts, automated expense tracking, risk analytics, and MFA-secured transactions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

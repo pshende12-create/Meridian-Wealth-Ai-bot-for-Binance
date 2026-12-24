@@ -1,0 +1,903 @@
+{
+  "generatedAt": "2026-12-14T16:29:28.882Z",
+  "totalFiles": 128,
+  "totalBytes": 11129760,
+  "entries": [
+    {
+      "gender": "male",
+      "lang": "en-US",
+      "sceneId": "three-stage-exit",
+      "voiceId": "en-US-AndrewMultilingualNeural",
+      "bytes": 74736
+    },
+    {
+      "gender": "male",
+      "lang": "en-US",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "en-US-AndrewMultilingualNeural",
+      "bytes": 83376
+    },
+    {
+      "gender": "male",
+      "lang": "en-US",
+      "sceneId": "retail-problem",
+      "voiceId": "en-US-AndrewMultilingualNeural",
+      "bytes": 71568
+    },
+    {
+      "gender": "male",
+      "lang": "en-US",
+      "sceneId": "hero-hook",
+      "voiceId": "en-US-AndrewMultilingualNeural",
+      "bytes": 80640
+    },
+    {
+      "gender": "male",
+      "lang": "en-GB",
+      "sceneId": "hero-hook",
+      "voiceId": "en-GB-RyanNeural",
+      "bytes": 73152
+    },
+    {
+      "gender": "male",
+      "lang": "en-US",
+      "sceneId": "lower-circuit",
+      "voiceId": "en-US-AndrewMultilingualNeural",
+      "bytes": 86112
+    },
+    {
+      "gender": "male",
+      "lang": "en-GB",
+      "sceneId": "retail-problem",
+      "voiceId": "en-GB-RyanNeural",
+      "bytes": 69552
+    },
+    {
+      "gender": "male",
+      "lang": "en-GB",
+      "sceneId": "gem-selection",
+      "voiceId": "en-GB-RyanNeural",
+      "bytes": 105696
+    },
+    {
+      "gender": "male",
+      "lang": "en-GB",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "en-GB-RyanNeural",
+      "bytes": 77040
+    },
+    {
+      "gender": "male",
+      "lang": "en-GB",
+      "sceneId": "lower-circuit",
+      "voiceId": "en-GB-RyanNeural",
+      "bytes": 72864
+    },
+    {
+      "gender": "male",
+      "lang": "en-GB",
+      "sceneId": "three-stage-exit",
+      "voiceId": "en-GB-RyanNeural",
+      "bytes": 74448
+    },
+    {
+      "gender": "male",
+      "lang": "en-US",
+      "sceneId": "gem-selection",
+      "voiceId": "en-US-AndrewMultilingualNeural",
+      "bytes": 98496
+    },
+    {
+      "gender": "male",
+      "lang": "en-GB",
+      "sceneId": "super-brain",
+      "voiceId": "en-GB-RyanNeural",
+      "bytes": 72576
+    },
+    {
+      "gender": "male",
+      "lang": "hi-IN",
+      "sceneId": "hero-hook",
+      "voiceId": "hi-IN-MadhurNeural",
+      "bytes": 111312
+    },
+    {
+      "gender": "male",
+      "lang": "hi-IN",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "hi-IN-MadhurNeural",
+      "bytes": 88272
+    },
+    {
+      "gender": "male",
+      "lang": "en-US",
+      "sceneId": "super-brain",
+      "voiceId": "en-US-AndrewMultilingualNeural",
+      "bytes": 82224
+    },
+    {
+      "gender": "male",
+      "lang": "hi-IN",
+      "sceneId": "gem-selection",
+      "voiceId": "hi-IN-MadhurNeural",
+      "bytes": 123408
+    },
+    {
+      "gender": "male",
+      "lang": "en-GB",
+      "sceneId": "motivational-cta",
+      "voiceId": "en-GB-RyanNeural",
+      "bytes": 89136
+    },
+    {
+      "gender": "male",
+      "lang": "hi-IN",
+      "sceneId": "lower-circuit",
+      "voiceId": "hi-IN-MadhurNeural",
+      "bytes": 96624
+    },
+    {
+      "gender": "male",
+      "lang": "hi-IN",
+      "sceneId": "super-brain",
+      "voiceId": "hi-IN-MadhurNeural",
+      "bytes": 98496
+    },
+    {
+      "gender": "male",
+      "lang": "hi-IN",
+      "sceneId": "retail-problem",
+      "voiceId": "hi-IN-MadhurNeural",
+      "bytes": 85392
+    },
+    {
+      "gender": "male",
+      "lang": "en-US",
+      "sceneId": "motivational-cta",
+      "voiceId": "en-US-AndrewMultilingualNeural",
+      "bytes": 98208
+    },
+    {
+      "gender": "male",
+      "lang": "hinglish",
+      "sceneId": "hero-hook",
+      "voiceId": "en-IN-PrabhatNeural",
+      "bytes": 110448
+    },
+    {
+      "gender": "male",
+      "lang": "hi-IN",
+      "sceneId": "three-stage-exit",
+      "voiceId": "hi-IN-MadhurNeural",
+      "bytes": 86112
+    },
+    {
+      "gender": "male",
+      "lang": "hinglish",
+      "sceneId": "retail-problem",
+      "voiceId": "en-IN-PrabhatNeural",
+      "bytes": 84528
+    },
+    {
+      "gender": "male",
+      "lang": "hinglish",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "en-IN-PrabhatNeural",
+      "bytes": 87552
+    },
+    {
+      "gender": "male",
+      "lang": "hi-IN",
+      "sceneId": "motivational-cta",
+      "voiceId": "hi-IN-MadhurNeural",
+      "bytes": 136944
+    },
+    {
+      "gender": "male",
+      "lang": "hinglish",
+      "sceneId": "three-stage-exit",
+      "voiceId": "en-IN-PrabhatNeural",
+      "bytes": 82080
+    },
+    {
+      "gender": "male",
+      "lang": "hinglish",
+      "sceneId": "gem-selection",
+      "voiceId": "en-IN-PrabhatNeural",
+      "bytes": 119952
+    },
+    {
+      "gender": "male",
+      "lang": "de-DE",
+      "sceneId": "retail-problem",
+      "voiceId": "de-DE-ChristophNeural",
+      "bytes": 68112
+    },
+    {
+      "gender": "male",
+      "lang": "hinglish",
+      "sceneId": "super-brain",
+      "voiceId": "en-IN-PrabhatNeural",
+      "bytes": 92880
+    },
+    {
+      "gender": "male",
+      "lang": "de-DE",
+      "sceneId": "hero-hook",
+      "voiceId": "de-DE-ChristophNeural",
+      "bytes": 75600
+    },
+    {
+      "gender": "male",
+      "lang": "hinglish",
+      "sceneId": "lower-circuit",
+      "voiceId": "en-IN-PrabhatNeural",
+      "bytes": 97488
+    },
+    {
+      "gender": "male",
+      "lang": "de-DE",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "de-DE-ChristophNeural",
+      "bytes": 72288
+    },
+    {
+      "gender": "male",
+      "lang": "hinglish",
+      "sceneId": "motivational-cta",
+      "voiceId": "en-IN-PrabhatNeural",
+      "bytes": 134784
+    },
+    {
+      "gender": "male",
+      "lang": "de-DE",
+      "sceneId": "three-stage-exit",
+      "voiceId": "de-DE-ChristophNeural",
+      "bytes": 75168
+    },
+    {
+      "gender": "male",
+      "lang": "de-DE",
+      "sceneId": "lower-circuit",
+      "voiceId": "de-DE-ChristophNeural",
+      "bytes": 65952
+    },
+    {
+      "gender": "male",
+      "lang": "de-DE",
+      "sceneId": "motivational-cta",
+      "voiceId": "de-DE-ChristophNeural",
+      "bytes": 94896
+    },
+    {
+      "gender": "male",
+      "lang": "de-DE",
+      "sceneId": "gem-selection",
+      "voiceId": "de-DE-ChristophNeural",
+      "bytes": 107568
+    },
+    {
+      "gender": "male",
+      "lang": "fr-FR",
+      "sceneId": "hero-hook",
+      "voiceId": "fr-FR-YvesNeural",
+      "bytes": 75024
+    },
+    {
+      "gender": "male",
+      "lang": "de-DE",
+      "sceneId": "super-brain",
+      "voiceId": "de-DE-ChristophNeural",
+      "bytes": 70128
+    },
+    {
+      "gender": "male",
+      "lang": "fr-FR",
+      "sceneId": "retail-problem",
+      "voiceId": "fr-FR-YvesNeural",
+      "bytes": 59472
+    },
+    {
+      "gender": "male",
+      "lang": "fr-FR",
+      "sceneId": "super-brain",
+      "voiceId": "fr-FR-YvesNeural",
+      "bytes": 67248
+    },
+    {
+      "gender": "male",
+      "lang": "fr-FR",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "fr-FR-YvesNeural",
+      "bytes": 71280
+    },
+    {
+      "gender": "male",
+      "lang": "fr-FR",
+      "sceneId": "lower-circuit",
+      "voiceId": "fr-FR-YvesNeural",
+      "bytes": 63936
+    },
+    {
+      "gender": "male",
+      "lang": "fr-FR",
+      "sceneId": "three-stage-exit",
+      "voiceId": "fr-FR-YvesNeural",
+      "bytes": 67536
+    },
+    {
+      "gender": "male",
+      "lang": "ja-JP",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "ja-JP-KeitaNeural",
+      "bytes": 89712
+    },
+    {
+      "gender": "male",
+      "lang": "fr-FR",
+      "sceneId": "motivational-cta",
+      "voiceId": "fr-FR-YvesNeural",
+      "bytes": 83232
+    },
+    {
+      "gender": "male",
+      "lang": "ja-JP",
+      "sceneId": "retail-problem",
+      "voiceId": "ja-JP-KeitaNeural",
+      "bytes": 77616
+    },
+    {
+      "gender": "male",
+      "lang": "ja-JP",
+      "sceneId": "hero-hook",
+      "voiceId": "ja-JP-KeitaNeural",
+      "bytes": 80784
+    },
+    {
+      "gender": "male",
+      "lang": "fr-FR",
+      "sceneId": "gem-selection",
+      "voiceId": "fr-FR-YvesNeural",
+      "bytes": 92016
+    },
+    {
+      "gender": "male",
+      "lang": "ja-JP",
+      "sceneId": "gem-selection",
+      "voiceId": "ja-JP-KeitaNeural",
+      "bytes": 101232
+    },
+    {
+      "gender": "male",
+      "lang": "ja-JP",
+      "sceneId": "three-stage-exit",
+      "voiceId": "ja-JP-KeitaNeural",
+      "bytes": 86976
+    },
+    {
+      "gender": "male",
+      "lang": "ja-JP",
+      "sceneId": "lower-circuit",
+      "voiceId": "ja-JP-KeitaNeural",
+      "bytes": 86976
+    },
+    {
+      "gender": "male",
+      "lang": "ja-JP",
+      "sceneId": "motivational-cta",
+      "voiceId": "ja-JP-KeitaNeural",
+      "bytes": 107712
+    },
+    {
+      "gender": "male",
+      "lang": "ja-JP",
+      "sceneId": "super-brain",
+      "voiceId": "ja-JP-KeitaNeural",
+      "bytes": 74592
+    },
+    {
+      "gender": "male",
+      "lang": "de-CH",
+      "sceneId": "hero-hook",
+      "voiceId": "de-CH-JanNeural",
+      "bytes": 77904
+    },
+    {
+      "gender": "male",
+      "lang": "de-CH",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "de-CH-JanNeural",
+      "bytes": 70848
+    },
+    {
+      "gender": "male",
+      "lang": "de-CH",
+      "sceneId": "gem-selection",
+      "voiceId": "de-CH-JanNeural",
+      "bytes": 98640
+    },
+    {
+      "gender": "male",
+      "lang": "de-CH",
+      "sceneId": "super-brain",
+      "voiceId": "de-CH-JanNeural",
+      "bytes": 65664
+    },
+    {
+      "gender": "male",
+      "lang": "de-CH",
+      "sceneId": "three-stage-exit",
+      "voiceId": "de-CH-JanNeural",
+      "bytes": 68112
+    },
+    {
+      "gender": "male",
+      "lang": "de-CH",
+      "sceneId": "retail-problem",
+      "voiceId": "de-CH-JanNeural",
+      "bytes": 59472
+    },
+    {
+      "gender": "male",
+      "lang": "de-CH",
+      "sceneId": "motivational-cta",
+      "voiceId": "de-CH-JanNeural",
+      "bytes": 93312
+    },
+    {
+      "gender": "male",
+      "lang": "de-CH",
+      "sceneId": "lower-circuit",
+      "voiceId": "de-CH-JanNeural",
+      "bytes": 68688
+    },
+    {
+      "gender": "female",
+      "lang": "en-US",
+      "sceneId": "three-stage-exit",
+      "voiceId": "en-US-AvaMultilingualNeural",
+      "bytes": 72288
+    },
+    {
+      "gender": "female",
+      "lang": "en-US",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "en-US-AvaMultilingualNeural",
+      "bytes": 81216
+    },
+    {
+      "gender": "female",
+      "lang": "en-US",
+      "sceneId": "hero-hook",
+      "voiceId": "en-US-AvaMultilingualNeural",
+      "bytes": 78768
+    },
+    {
+      "gender": "female",
+      "lang": "en-US",
+      "sceneId": "lower-circuit",
+      "voiceId": "en-US-AvaMultilingualNeural",
+      "bytes": 80928
+    },
+    {
+      "gender": "female",
+      "lang": "en-US",
+      "sceneId": "retail-problem",
+      "voiceId": "en-US-AvaMultilingualNeural",
+      "bytes": 67824
+    },
+    {
+      "gender": "female",
+      "lang": "en-US",
+      "sceneId": "gem-selection",
+      "voiceId": "en-US-AvaMultilingualNeural",
+      "bytes": 99504
+    },
+    {
+      "gender": "female",
+      "lang": "en-US",
+      "sceneId": "motivational-cta",
+      "voiceId": "en-US-AvaMultilingualNeural",
+      "bytes": 93024
+    },
+    {
+      "gender": "female",
+      "lang": "en-GB",
+      "sceneId": "retail-problem",
+      "voiceId": "en-GB-SoniaNeural",
+      "bytes": 67536
+    },
+    {
+      "gender": "female",
+      "lang": "en-GB",
+      "sceneId": "hero-hook",
+      "voiceId": "en-GB-SoniaNeural",
+      "bytes": 76608
+    },
+    {
+      "gender": "female",
+      "lang": "en-GB",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "en-GB-SoniaNeural",
+      "bytes": 77760
+    },
+    {
+      "gender": "female",
+      "lang": "en-GB",
+      "sceneId": "super-brain",
+      "voiceId": "en-GB-SoniaNeural",
+      "bytes": 70128
+    },
+    {
+      "gender": "female",
+      "lang": "en-GB",
+      "sceneId": "three-stage-exit",
+      "voiceId": "en-GB-SoniaNeural",
+      "bytes": 71856
+    },
+    {
+      "gender": "female",
+      "lang": "hi-IN",
+      "sceneId": "hero-hook",
+      "voiceId": "hi-IN-SwaraNeural",
+      "bytes": 107712
+    },
+    {
+      "gender": "female",
+      "lang": "en-GB",
+      "sceneId": "gem-selection",
+      "voiceId": "en-GB-SoniaNeural",
+      "bytes": 103536
+    },
+    {
+      "gender": "female",
+      "lang": "hi-IN",
+      "sceneId": "retail-problem",
+      "voiceId": "hi-IN-SwaraNeural",
+      "bytes": 86976
+    },
+    {
+      "gender": "female",
+      "lang": "hi-IN",
+      "sceneId": "gem-selection",
+      "voiceId": "hi-IN-SwaraNeural",
+      "bytes": 121824
+    },
+    {
+      "gender": "female",
+      "lang": "en-GB",
+      "sceneId": "lower-circuit",
+      "voiceId": "en-GB-SoniaNeural",
+      "bytes": 71712
+    },
+    {
+      "gender": "female",
+      "lang": "hi-IN",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "hi-IN-SwaraNeural",
+      "bytes": 93168
+    },
+    {
+      "gender": "female",
+      "lang": "hi-IN",
+      "sceneId": "lower-circuit",
+      "voiceId": "hi-IN-SwaraNeural",
+      "bytes": 90144
+    },
+    {
+      "gender": "female",
+      "lang": "hi-IN",
+      "sceneId": "super-brain",
+      "voiceId": "hi-IN-SwaraNeural",
+      "bytes": 94176
+    },
+    {
+      "gender": "female",
+      "lang": "hi-IN",
+      "sceneId": "motivational-cta",
+      "voiceId": "hi-IN-SwaraNeural",
+      "bytes": 138528
+    },
+    {
+      "gender": "female",
+      "lang": "en-US",
+      "sceneId": "super-brain",
+      "voiceId": "en-US-AvaMultilingualNeural",
+      "bytes": 80352
+    },
+    {
+      "gender": "female",
+      "lang": "hinglish",
+      "sceneId": "hero-hook",
+      "voiceId": "en-IN-NeerjaExpressiveNeural",
+      "bytes": 104544
+    },
+    {
+      "gender": "female",
+      "lang": "en-GB",
+      "sceneId": "motivational-cta",
+      "voiceId": "en-GB-SoniaNeural",
+      "bytes": 90720
+    },
+    {
+      "gender": "female",
+      "lang": "hi-IN",
+      "sceneId": "three-stage-exit",
+      "voiceId": "hi-IN-SwaraNeural",
+      "bytes": 82800
+    },
+    {
+      "gender": "female",
+      "lang": "hinglish",
+      "sceneId": "lower-circuit",
+      "voiceId": "en-IN-NeerjaExpressiveNeural",
+      "bytes": 89280
+    },
+    {
+      "gender": "female",
+      "lang": "hinglish",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "en-IN-NeerjaExpressiveNeural",
+      "bytes": 87552
+    },
+    {
+      "gender": "female",
+      "lang": "hinglish",
+      "sceneId": "gem-selection",
+      "voiceId": "en-IN-NeerjaExpressiveNeural",
+      "bytes": 118656
+    },
+    {
+      "gender": "female",
+      "lang": "hinglish",
+      "sceneId": "retail-problem",
+      "voiceId": "en-IN-NeerjaExpressiveNeural",
+      "bytes": 82368
+    },
+    {
+      "gender": "female",
+      "lang": "hinglish",
+      "sceneId": "three-stage-exit",
+      "voiceId": "en-IN-NeerjaExpressiveNeural",
+      "bytes": 78912
+    },
+    {
+      "gender": "female",
+      "lang": "hinglish",
+      "sceneId": "motivational-cta",
+      "voiceId": "en-IN-NeerjaExpressiveNeural",
+      "bytes": 129456
+    },
+    {
+      "gender": "female",
+      "lang": "de-DE",
+      "sceneId": "retail-problem",
+      "voiceId": "de-DE-TanjaNeural",
+      "bytes": 79056
+    },
+    {
+      "gender": "female",
+      "lang": "hinglish",
+      "sceneId": "super-brain",
+      "voiceId": "en-IN-NeerjaExpressiveNeural",
+      "bytes": 87696
+    },
+    {
+      "gender": "female",
+      "lang": "de-DE",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "de-DE-TanjaNeural",
+      "bytes": 86256
+    },
+    {
+      "gender": "female",
+      "lang": "de-DE",
+      "sceneId": "lower-circuit",
+      "voiceId": "de-DE-TanjaNeural",
+      "bytes": 75456
+    },
+    {
+      "gender": "female",
+      "lang": "de-DE",
+      "sceneId": "three-stage-exit",
+      "voiceId": "de-DE-TanjaNeural",
+      "bytes": 85968
+    },
+    {
+      "gender": "female",
+      "lang": "de-DE",
+      "sceneId": "motivational-cta",
+      "voiceId": "de-DE-TanjaNeural",
+      "bytes": 103968
+    },
+    {
+      "gender": "female",
+      "lang": "de-DE",
+      "sceneId": "hero-hook",
+      "voiceId": "de-DE-TanjaNeural",
+      "bytes": 84960
+    },
+    {
+      "gender": "female",
+      "lang": "fr-FR",
+      "sceneId": "hero-hook",
+      "voiceId": "fr-FR-YvetteNeural",
+      "bytes": 79200
+    },
+    {
+      "gender": "female",
+      "lang": "de-DE",
+      "sceneId": "super-brain",
+      "voiceId": "de-DE-TanjaNeural",
+      "bytes": 78768
+    },
+    {
+      "gender": "female",
+      "lang": "fr-FR",
+      "sceneId": "retail-problem",
+      "voiceId": "fr-FR-YvetteNeural",
+      "bytes": 62208
+    },
+    {
+      "gender": "female",
+      "lang": "fr-FR",
+      "sceneId": "three-stage-exit",
+      "voiceId": "fr-FR-YvetteNeural",
+      "bytes": 69840
+    },
+    {
+      "gender": "female",
+      "lang": "fr-FR",
+      "sceneId": "lower-circuit",
+      "voiceId": "fr-FR-YvetteNeural",
+      "bytes": 67392
+    },
+    {
+      "gender": "female",
+      "lang": "fr-FR",
+      "sceneId": "gem-selection",
+      "voiceId": "fr-FR-YvetteNeural",
+      "bytes": 97200
+    },
+    {
+      "gender": "female",
+      "lang": "fr-FR",
+      "sceneId": "super-brain",
+      "voiceId": "fr-FR-YvetteNeural",
+      "bytes": 69696
+    },
+    {
+      "gender": "female",
+      "lang": "fr-FR",
+      "sceneId": "motivational-cta",
+      "voiceId": "fr-FR-YvetteNeural",
+      "bytes": 89712
+    },
+    {
+      "gender": "female",
+      "lang": "fr-FR",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "fr-FR-YvetteNeural",
+      "bytes": 71712
+    },
+    {
+      "gender": "female",
+      "lang": "ja-JP",
+      "sceneId": "retail-problem",
+      "voiceId": "ja-JP-NanamiNeural",
+      "bytes": 84096
+    },
+    {
+      "gender": "female",
+      "lang": "de-DE",
+      "sceneId": "gem-selection",
+      "voiceId": "de-DE-TanjaNeural",
+      "bytes": 120384
+    },
+    {
+      "gender": "female",
+      "lang": "ja-JP",
+      "sceneId": "hero-hook",
+      "voiceId": "ja-JP-NanamiNeural",
+      "bytes": 91152
+    },
+    {
+      "gender": "female",
+      "lang": "ja-JP",
+      "sceneId": "lower-circuit",
+      "voiceId": "ja-JP-NanamiNeural",
+      "bytes": 96912
+    },
+    {
+      "gender": "female",
+      "lang": "ja-JP",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "ja-JP-NanamiNeural",
+      "bytes": 97344
+    },
+    {
+      "gender": "female",
+      "lang": "ja-JP",
+      "sceneId": "motivational-cta",
+      "voiceId": "ja-JP-NanamiNeural",
+      "bytes": 118224
+    },
+    {
+      "gender": "female",
+      "lang": "ja-JP",
+      "sceneId": "gem-selection",
+      "voiceId": "ja-JP-NanamiNeural",
+      "bytes": 111168
+    },
+    {
+      "gender": "female",
+      "lang": "ja-JP",
+      "sceneId": "three-stage-exit",
+      "voiceId": "ja-JP-NanamiNeural",
+      "bytes": 99936
+    },
+    {
+      "gender": "female",
+      "lang": "de-CH",
+      "sceneId": "hero-hook",
+      "voiceId": "de-CH-LeniNeural",
+      "bytes": 88992
+    },
+    {
+      "gender": "female",
+      "lang": "ja-JP",
+      "sceneId": "super-brain",
+      "voiceId": "ja-JP-NanamiNeural",
+      "bytes": 83664
+    },
+    {
+      "gender": "female",
+      "lang": "de-CH",
+      "sceneId": "retail-problem",
+      "voiceId": "de-CH-LeniNeural",
+      "bytes": 68544
+    },
+    {
+      "gender": "female",
+      "lang": "de-CH",
+      "sceneId": "lower-circuit",
+      "voiceId": "de-CH-LeniNeural",
+      "bytes": 78192
+    },
+    {
+      "gender": "female",
+      "lang": "de-CH",
+      "sceneId": "five-layer-pipeline",
+      "voiceId": "de-CH-LeniNeural",
+      "bytes": 79920
+    },
+    {
+      "gender": "female",
+      "lang": "de-CH",
+      "sceneId": "gem-selection",
+      "voiceId": "de-CH-LeniNeural",
+      "bytes": 111456
+    },
+    {
+      "gender": "female",
+      "lang": "de-CH",
+      "sceneId": "super-brain",
+      "voiceId": "de-CH-LeniNeural",
+      "bytes": 74448
+    },
+    {
+      "gender": "female",
+      "lang": "de-CH",
+      "sceneId": "three-stage-exit",
+      "voiceId": "de-CH-LeniNeural",
+      "bytes": 75600
+    },
+    {
+      "gender": "female",
+      "lang": "de-CH",
+      "sceneId": "motivational-cta",
+      "voiceId": "de-CH-LeniNeural",
+      "bytes": 106992
+    }
+  ]
+}

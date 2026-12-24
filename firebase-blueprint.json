@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user financial preferences and MFA security configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "baseCurrency": { "type": "string", "enum": ["USD", "EUR", "GBP", "JPY", "INR", "CHF"] },
+        "preferredCountry": { "type": "string", "enum": ["IN", "US", "GB", "EU", "JP", "CH", "GLOBAL"] },
+        "strategyProfile": { "type": "string", "enum": ["conservative", "balanced", "global_alpha", "crypto_growth"] },
+        "mfaEnabled": { "type": "boolean" },
+        "mfaThresholdUsd": { "type": "number" },
+        "biometricEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "baseCurrency", "strategyProfile", "mfaEnabled", "mfaThresholdUsd", "biometricEnabled", "createdAt", "updatedAt"]
+    },
+    "CurrencyAccount": {
+      "title": "CurrencyAccount",
+      "description": "Multi-currency cash or brokerage settlement account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "JPY", "INR", "CHF"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "institution": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "balance": { "type": "number" },
+        "apy": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "currency", "label", "institution", "balance", "apy", "createdAt", "updatedAt"]
+    },
+    "Holding": {
+      "title": "Holding",
+      "description": "Investment position across stocks, crypto, ETFs, bonds, commodities, or REITs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "symbol": { "type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[A-Z0-9.\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "assetClass": { "type": "string", "enum": ["crypto", "stocks", "etf", "bonds", "commodities", "reit"] },
+        "exchange": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "JPY", "INR", "CHF"] },
+        "quantity": { "type": "number" },
+        "avgBuyPrice": { "type": "number" },
+        "currentPrice": { "type": "number" },
+        "change24h": { "type": "number" },
+        "volatility": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "name", "assetClass", "exchange", "currency", "quantity", "avgBuyPrice", "currentPrice", "change24h", "volatility", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Automated expense or income ledger entry for monthly financial health summaries.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "merchant": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["Housing", "Groceries", "Transport", "Dining", "Utilities", "Subscriptions", "Travel", "Health", "Income", "Other"] },
+        "type": { "type": "string", "enum": ["expense", "income"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "JPY", "INR", "CHF"] },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "automated": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "merchant", "category", "type", "amount", "currency", "date", "automated", "createdAt", "updatedAt"]
+    },
+    "MarketAlert": {
+      "title": "MarketAlert",
+      "description": "Customizable real-time price and trend notification alert.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "symbol": { "type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[A-Z0-9.\\-]+$" },
+        "assetName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "condition": { "type": "string", "enum": ["above", "below", "pct_move"] },
+        "targetPrice": { "type": "number" },
+        "currentPrice": { "type": "number" },
+        "active": { "type": "boolean" },
+        "triggered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "assetName", "condition", "targetPrice", "currentPrice", "active", "triggered", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable MFA and transaction security audit event.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "mfaVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["verified", "blocked", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "summary", "mfaVerified", "status", "createdAt"]
+    },
+    "CampaignLead": {
+      "title": "CampaignLead",
+      "description": "Legally permitted user identity and consent record for $10/month Pro campaign promotion and alert channel preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160, "pattern": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "locale": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "timezone": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "marketingOptIn": { "type": "boolean" },
+        "consentVersion": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "campaignTag": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subscriptionStatus": { "type": "string", "enum": ["free", "active"] },
+        "telegramOptIn": { "type": "boolean" },
+        "whatsappOptIn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "locale", "timezone", "marketingOptIn", "consentVersion", "campaignTag", "subscriptionStatus", "telegramOptIn", "whatsappOptIn", "createdAt", "updatedAt"]
+    },
+    "PaidBannerConfig": {
+      "title": "PaidBannerConfig",
+      "description": "App-owner-controlled promotional banner displayed exclusively to Paid Pro subscribers (no PII).",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "badge": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 360 },
+        "ctaLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ctaUrl": { "type": "string", "minLength": 8, "maxLength": 300, "pattern": "^https://.*$" },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["enabled", "badge", "headline", "message", "ctaLabel", "ctaUrl", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "BotPricingConfig": {
+      "title": "BotPricingConfig",
+      "description": "App-owner-controlled dynamic pricing for Binance Smart AI Trading Bot (trial days, weekly USD/USDT base fee, HWM profit fuel %, and minimum fuel floor; no PII).",
+      "type": "object",
+      "properties": {
+        "trialDays": { "type": "number" },
+        "weeklyBaseUsd": { "type": "number" },
+        "weeklyBaseUsdt": { "type": "number" },
+        "profitFuelRatePct": { "type": "number" },
+        "minFuelBalance": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trialDays", "weeklyBaseUsd", "weeklyBaseUsdt", "profitFuelRatePct", "minFuelBalance", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "LiveSignal": {
+      "title": "LiveSignal",
+      "description": "Real-time post-launch AI signal logged at live market price and verified automatically against future live price movement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "symbol": { "type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[A-Z0-9.\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "assetClass": { "type": "string", "enum": ["crypto", "stocks", "etf", "bonds", "commodities", "reit"] },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "JPY", "INR", "CHF"] },
+        "signalType": { "type": "string", "enum": ["STRONG BUY", "BUY", "DEEP DIP DCA", "AVOID / SELL"] },
+        "durationBucket": { "type": "string", "enum": ["intraday", "swing", "positional", "long_term"] },
+        "entryPrice": { "type": "number" },
+        "target1Price": { "type": "number" },
+        "target2Price": { "type": "number" },
+        "stopLossPrice": { "type": "number" },
+        "entryRsi": { "type": "number" },
+        "status": { "type": "string", "enum": ["OPEN", "TARGET_1_HIT", "TARGET_2_HIT", "STOP_LOSS_HIT", "AVOID_VALIDATED", "CLOSED_MANUAL"] },
+        "exitPrice": { "type": "number" },
+        "loggedAtIso": { "type": "string", "minLength": 10, "maxLength": 32 },
+        "closedAtIso": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "name", "assetClass", "currency", "signalType", "durationBucket", "entryPrice", "target1Price", "target2Price", "stopLossPrice", "entryRsi", "status", "exitPrice", "loggedAtIso", "closedAtIso", "createdAt", "updatedAt"]
+    },
+    "UserBotSettings": {
+      "title": "UserBotSettings",
+      "description": "Account-bound permanent default settings for Real Spot, Real Futures, Paper Spot, and Paper Futures automated bots.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "realSpot": { "type": "object" },
+        "realFutures": { "type": "object" },
+        "paperSpotPullbackPct": { "type": "number" },
+        "paperSpotOrderUsdt": { "type": "number" },
+        "paperFuturesPullbackPct": { "type": "number" },
+        "paperFuturesLeverage": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "realSpot", "realFutures", "paperSpotPullbackPct", "paperSpotOrderUsdt", "paperFuturesPullbackPct", "paperFuturesLeverage", "createdAt", "updatedAt"]
+    },
+    "UserReferralProfile": {
+      "title": "UserReferralProfile",
+      "description": "User-to-user referral code, invite counter, and free Pro welcome/reward days attribution.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referralCode": { "type": "string", "minLength": 9, "maxLength": 14, "pattern": "^SI-[A-Z0-9]{6,10}$" },
+        "referredByCode": { "type": "string", "maxLength": 14 },
+        "totalInvitesSent": { "type": "number" },
+        "qualifiedSignups": { "type": "number" },
+        "rewardProDaysEarned": { "type": "number" },
+        "rewardProDaysRedeemed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "referralCode", "referredByCode", "totalInvitesSent", "qualifiedSignups", "rewardProDaysEarned", "rewardProDaysRedeemed", "createdAt", "updatedAt"]
+    },
+    "PartnerReferralsConfig": {
+      "title": "PartnerReferralsConfig",
+      "description": "App-owner-controlled global official exchange and broker referral links (defaulting to Binance GRO_28502_B1NQZ, extensible with future platforms; no PII).",
+      "type": "object",
+      "properties": {
+        "links": { "type": "array" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["links", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AdminDailyLearningReport": {
+      "title": "AdminDailyLearningReport",
+      "description": "Daily Admin briefing synthesized from every-1-hour Binance Futures trade-flow studies (what was learned, expected impact, and precautions taken).",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "generatedAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "totalScansToday": { "type": "number" },
+        "verifiedWinRatePct": { "type": "number" },
+        "dominantRegimeToday": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "recommendedStrategyBias": { "type": "string", "enum": ["LONG", "SHORT", "NEUTRAL"] },
+        "recommendedMaxLeverage": { "type": "number" },
+        "headlineForAdmin": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "whatWasLearnedSummary": { "type": "array" },
+        "expectedImpactSummary": { "type": "array" },
+        "precautionsSummary": { "type": "array" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "generatedAtIso", "totalScansToday", "verifiedWinRatePct", "dominantRegimeToday", "recommendedStrategyBias", "recommendedMaxLeverage", "headlineForAdmin", "whatWasLearnedSummary", "expectedImpactSummary", "precautionsSummary", "updatedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile and security preferences."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/CurrencyAccount" },
+      "description": "User's multi-currency cash and settlement accounts."
+    },
+    "/users/{userId}/holdings/{holdingId}": {
+      "schema": { "$ref": "#/entities/Holding" },
+      "description": "User's global crypto, stock, ETF, bond, commodity, and REIT holdings."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User's automated expenses and income records."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/MarketAlert" },
+      "description": "User's customizable real-time market alerts."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail of MFA verifications and financial transactions."
+    },
+    "/users/{userId}/liveSignals/{signalId}": {
+      "schema": { "$ref": "#/entities/LiveSignal" },
+      "description": "Post-launch real-time AI signals logged with immutable entry snapshots and terminal-locked verification outcomes."
+    },
+    "/users/{userId}/botSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserBotSettings" },
+      "description": "Account-bound permanent default bot settings (doc id: default) automatically persisted per signed-in user."
+    },
+    "/users/{userId}/referrals/{docId}": {
+      "schema": { "$ref": "#/entities/UserReferralProfile" },
+      "description": "Owner-isolated personal referral code and Pro reward day tracker (doc id: profile)."
+    },
+    "/campaignLeads/{userId}": {
+      "schema": { "$ref": "#/entities/CampaignLead" },
+      "description": "PII-isolated Google login lead & consent record for $10 Pro campaign promotion; readable by owner and verified app admin only."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PaidBannerConfig" },
+      "description": "Owner-managed non-PII app configurations (doc ids: paidBanner, botPricing, partnerReferrals); readable by signed-in users, writable only by verified app owner."
+    },
+    "/adminDailyLearning/{dateKey}": {
+      "schema": { "$ref": "#/entities/AdminDailyLearningReport" },
+      "description": "Admin-only daily learning archive synthesized from every-1-hour Binance Futures market-flow scans."
+    }
+  }
+}

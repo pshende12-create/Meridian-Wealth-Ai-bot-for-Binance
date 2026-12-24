@@ -1,0 +1,25 @@
+# Security Specification — Meridian Wealth
+
+## 1. Data Invariants
+1. **Strict Owner Isolation**: Every user profile (`/users/{userId}`) and all subcollections (`accounts`, `holdings`, `expenses`, `alerts`, `auditLogs`) can ONLY be read or written by the authenticated, email-verified user whose `request.auth.uid == userId`.
+2. **PII-Isolated Campaign Leads**: `/campaignLeads/{userId}` stores only legally permitted Google Sign-In profile fields (`email`, `displayName`, `locale`, `timezone`) plus explicit marketing consent (`marketingOptIn`, `consentVersion`) and Pro channel flags (`subscriptionStatus`, `telegramOptIn`, `whatsappOptIn`). `email` MUST match `request.auth.token.email` (preventing email spoofing); only the owner or verified app owner (`isAppAdmin()`) can `get`, and only `isAppAdmin()` can `list` for `$10 Pro` campaign exports.
+3. **Master Gate Relational Integrity**: No subcollection record (`accounts`, `holdings`, `expenses`, `alerts`, `auditLogs`) may be created unless the parent `/users/{userId}` document exists.
+4. **Immutable Audit Trail**: Documents in `/users/{userId}/auditLogs/{logId}` are append-only (`allow update, delete: if false;`).
+5. **Temporal & Identity Integrity**: All `createdAt` fields must equal `request.time` on create and remain immutable on update; `updatedAt` must equal `request.time` on create and update; `userId` must equal `request.auth.uid` and `userId` path parameter and remain immutable on update.
+6. **Strict Key & Volumetric Validation**: Every document create enforces `hasAll` and `hasOnly` keys; every update enforces `affectedKeys().hasOnly(...)` per action plus full `isValid[Entity](incoming())` validation; all string fields enforce explicit `.size()` bounds; all path IDs enforce `isValidId()`.
+7. **Owner-Only Paid Ad Banner Configuration**: `/appConfig/paidBanner` stores non-PII owner-controlled banner content shown exclusively to Paid Pro users. Only signed-in users may `get` the single `paidBanner` document (`allow list: if false;`), and ONLY the verified app owner (`isAppAdmin()`) may `create`, `update`, or `delete` it with strict HTTPS URL & string size bounds.
+8. **Tamper-Proof Live Signal Proof Ledger**: Documents in `/users/{userId}/liveSignals/{signalId}` must be created in `'OPEN'` status (`exitPrice == 0`, `closedAtIso == ''`) with `createdAt == request.time` and `parentUserExists(userId)`. All entry snapshot fields (`symbol`, `signalType`, `entryPrice`, `target1Price`, `target2Price`, `stopLossPrice`, `entryRsi`, `loggedAtIso`, `createdAt`) are strictly immutable. Updates are allowed only from `'OPEN'` to a verified terminal state (`TARGET_1_HIT`, `TARGET_2_HIT`, `STOP_LOSS_HIT`, `AVOID_VALIDATED`, `CLOSED_MANUAL`) via `affectedKeys().hasOnly(['status', 'exitPrice', 'closedAtIso', 'updatedAt'])`, enforcing terminal state locking.
+
+## 2. The "Dirty Dozen" Adversarial Payloads (Must Return PERMISSION_DENIED)
+1. **Unauthenticated Read**: `GET /users/alice/holdings/h1`, `GET /users/alice/liveSignals/s1`, `GET /campaignLeads/alice`, or `GET /appConfig/paidBanner` with `auth == null`.
+2. **Cross-Tenant Read (PII/Portfolio Leak)**: `GET /users/alice`, `LIST /users/alice/liveSignals`, `LIST /campaignLeads`, or `LIST /appConfig` authenticated as non-admin `bob`.
+3. **Unverified Email Write**: `CREATE /users/alice`, `CREATE /users/alice/liveSignals/s1`, `CREATE /campaignLeads/alice`, or `CREATE /appConfig/paidBanner` with `email_verified == false`.
+4. **Identity / Email Spoofing on Create**: `CREATE /campaignLeads/alice` with `data.email != request.auth.token.email` or `CREATE /users/alice/liveSignals/s1` with `data.userId == 'bob'`.
+5. **Shadow Ghost Field Injection**: `CREATE /users/alice` or `UPDATE /users/alice/liveSignals/s1` including unexpected field `{ isAdmin: true }`.
+6. **ID Poisoning Attack**: `CREATE /users/alice/accounts/../../../etc` or `CREATE /appConfig/otherDoc` violating `configId == 'paidBanner'` and `^[a-zA-Z0-9_\-]+$`.
+7. **Orphaned Subcollection Record**: `CREATE /users/alice/holdings/h1` or `CREATE /users/alice/liveSignals/s1` when parent `/users/alice` does not exist.
+8. **Audit Log Tampering & Pre-Won Live Signal Forgery**: `UPDATE` or `DELETE` on `/users/alice/auditLogs/log1`, or `CREATE /users/alice/liveSignals/s1` with `status == 'TARGET_2_HIT'` instead of `'OPEN'`.
+9. **Client Timestamp Spoofing**: `CREATE /users/alice/liveSignals/s1` where `createdAt` is a back-dated client timestamp instead of `request.time`.
+10. **Immutable Field Overwrite & Terminal State Re-Opening**: `UPDATE /users/alice/liveSignals/s1` modifying `entryPrice` or `loggedAtIso`, or updating a signal whose `existing().status != 'OPEN'`.
+11. **Value Poisoning on Allowed Update Key**: `UPDATE /users/alice/accounts/a1` setting `balance` to a string `"999999"` or `UPDATE /users/alice/liveSignals/s1` setting `exitPrice` to `-50`.
+12. **Non-Admin Paid Banner Hijack & Blanket List Scraping**: `WRITE /appConfig/paidBanner` by non-admin `bob`, or `LIST /users/alice/liveSignals` executed by `bob`.

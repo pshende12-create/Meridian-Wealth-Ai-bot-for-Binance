@@ -1,0 +1,540 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Light Institutional Vault Tokens */
+    --surface-canvas: #F5F6FA;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F7F8FA;
+    --surface-elevated: #FAFBFD;
+    --border-hairline: #E2E8F0;
+    --border-soft: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
+
+    /* Rich Metallic Gold & Gemstone Accents */
+    --gold-bright: #E5B94B;
+    --gold-deep: #B4831D;
+    --gold-border: rgba(212, 175, 55, 0.38);
+    --emerald-gem: #10B981;
+    --sapphire-gem: #3B82F6;
+    --ruby-gem: #EF4444;
+    --amethyst-gem: #A855F7;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --surface-canvas: #060913;
+    --surface-card: #0C1221;
+    --surface-subtle: #111A2E;
+    --surface-elevated: #141F36;
+    --border-hairline: #23304C;
+    --border-soft: #1B263E;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --gold-border: rgba(245, 208, 111, 0.34);
+  }
+
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  html {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background-color: var(--surface-canvas);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    transition:
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 200ms ease,
+      color 160ms ease,
+      filter 180ms ease;
+  }
+
+  button:not(:disabled):active,
+  .royal-press:active {
+    transform: scale(0.972);
+  }
+
+  /* Tactile Royal Gold Range Slider Drag Effect */
+  input[type="range"] {
+    accent-color: #D4AF37;
+    cursor: grab;
+  }
+
+  input[type="range"]:active {
+    cursor: grabbing;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.55));
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Royal Gold Click/Tap Ripple emitted by RoyalInteractionLayer */
+.royal-tap-ripple {
+  position: fixed;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(245, 208, 111, 0.72);
+  background: radial-gradient(circle, rgba(245, 208, 111, 0.28) 0%, rgba(212, 175, 55, 0) 70%);
+  pointer-events: none;
+  z-index: 9999;
+  transform: scale(0.35);
+  opacity: 0.9;
+  animation: royalTapExpand 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes royalTapExpand {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.85);
+    opacity: 0;
+  }
+}
+
+@keyframes royalPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes royalFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes royalTabEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-royal-pop {
+  animation: royalPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-royal-fade {
+  animation: royalFadeIn 150ms ease-out both;
+}
+
+.animate-royal-tab {
+  animation: royalTabEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ============================================================================
+   Shiny Golden & Gemstone Institutional Section Surfaces (Light & Dark Modes)
+   With Pointer-Tracking Brushed Gold Sheen on Hover & Drag
+   ============================================================================ */
+.gem-gold-section,
+.gem-emerald-section,
+.gem-sapphire-section,
+.gem-ruby-section {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.gem-gold-section::after,
+.gem-emerald-section::after,
+.gem-sapphire-section::after,
+.gem-ruby-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    280px circle at var(--royal-x, 50%) var(--royal-y, 0%),
+    rgba(245, 208, 111, 0.12),
+    transparent 68%
+  );
+}
+
+.gem-gold-section:hover::after,
+.gem-emerald-section:hover::after,
+.gem-sapphire-section:hover::after,
+.gem-ruby-section:hover::after {
+  opacity: 1;
+}
+
+.gem-gold-section {
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(245, 208, 111, 0.16), transparent 55%),
+    radial-gradient(90% 70% at 100% 0%, rgba(217, 119, 6, 0.08), transparent 50%),
+    linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 199, 0.9),
+    0 8px 28px -16px rgba(180, 131, 29, 0.35);
+}
+
+.dark .gem-gold-section {
+  border-color: rgba(245, 208, 111, 0.36);
+  background:
+    radial-gradient(110% 75% at 0% 0%, rgba(245, 191, 66, 0.14), transparent 58%),
+    radial-gradient(95% 70% at 100% 0%, rgba(16, 185, 129, 0.08), transparent 52%),
+    linear-gradient(180deg, #101729 0%, #0A101E 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 208, 111, 0.25),
+    0 14px 36px -18px rgba(212, 175, 55, 0.28);
+}
+
+.gem-emerald-section {
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  background:
+    radial-gradient(110% 75% at 0% 0%, rgba(16, 185, 129, 0.12), transparent 55%),
+    radial-gradient(90% 65% at 100% 0%, rgba(212, 175, 55, 0.09), transparent 50%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7FDFB 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(209, 250, 229, 0.8),
+    0 8px 26px -16px rgba(13, 110, 79, 0.28);
+}
+
+.dark .gem-emerald-section {
+  border-color: rgba(52, 211, 153, 0.32);
+  background:
+    radial-gradient(110% 75% at 0% 0%, rgba(16, 185, 129, 0.16), transparent 56%),
+    radial-gradient(90% 65% at 100% 0%, rgba(245, 208, 111, 0.08), transparent 52%),
+    linear-gradient(180deg, #0C1824 0%, #09111D 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(52, 211, 153, 0.22),
+    0 14px 36px -18px rgba(16, 185, 129, 0.25);
+}
+
+.gem-sapphire-section {
+  border: 1px solid rgba(59, 130, 246, 0.32);
+  background:
+    radial-gradient(110% 75% at 0% 0%, rgba(59, 130, 246, 0.1), transparent 55%),
+    radial-gradient(90% 65% at 100% 0%, rgba(212, 175, 55, 0.08), transparent 50%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(219, 234, 254, 0.85),
+    0 8px 26px -16px rgba(37, 99, 235, 0.24);
+}
+
+.dark .gem-sapphire-section {
+  border-color: rgba(96, 165, 250, 0.3);
+  background:
+    radial-gradient(110% 75% at 0% 0%, rgba(59, 130, 246, 0.15), transparent 56%),
+    radial-gradient(90% 65% at 100% 0%, rgba(245, 208, 111, 0.08), transparent 52%),
+    linear-gradient(180deg, #0D162C 0%, #09101F 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(96, 165, 250, 0.22),
+    0 14px 36px -18px rgba(59, 130, 246, 0.26);
+}
+
+.gem-ruby-section {
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  background:
+    radial-gradient(110% 75% at 0% 0%, rgba(239, 68, 68, 0.09), transparent 55%),
+    radial-gradient(90% 65% at 100% 0%, rgba(245, 158, 11, 0.07), transparent 50%),
+    linear-gradient(180deg, #FFFFFF 0%, #FFF9F9 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(254, 226, 226, 0.8),
+    0 8px 26px -16px rgba(185, 28, 28, 0.22);
+}
+
+.dark .gem-ruby-section {
+  border-color: rgba(248, 113, 113, 0.32);
+  background:
+    radial-gradient(110% 75% at 0% 0%, rgba(239, 68, 68, 0.14), transparent 56%),
+    radial-gradient(90% 65% at 100% 0%, rgba(245, 158, 11, 0.08), transparent 52%),
+    linear-gradient(180deg, #1B1120 0%, #0E101D 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 113, 113, 0.22),
+    0 14px 36px -18px rgba(239, 68, 68, 0.24);
+}
+
+.gem-gold-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #D4AF37 0%, #F3D179 48%, #B8860B 100%);
+  color: #090D16 !important;
+  border: 1px solid rgba(254, 243, 199, 0.65);
+  box-shadow: 0 6px 20px -8px rgba(212, 175, 55, 0.72);
+}
+
+.gem-gold-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.gem-gold-cta:hover::before {
+  transform: translateX(125%);
+}
+
+.gem-gold-cta:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 26px -8px rgba(212, 175, 55, 0.85);
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(120deg, #9A6B10 0%, #C89624 45%, #8A5D0A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .gold-shimmer-text {
+  background: linear-gradient(120deg, #FDE68A 0%, #F5C34B 48%, #FDE68A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================================
+   Global Dark Mode Compatibility Bridge for All Existing Surfaces & Controls
+   ============================================================================ */
+.dark .bg-white,
+.dark .bg-white\/95 {
+  background-color: var(--surface-card);
+}
+
+.dark .bg-\[\#F7F8FA\],
+.dark .bg-\[\#FAFBFD\],
+.dark .bg-slate-50,
+.dark .bg-slate-50\/80 {
+  background-color: var(--surface-subtle);
+}
+
+.dark .bg-slate-100,
+.dark .bg-slate-100\/80,
+.dark .bg-slate-200\/70 {
+  background-color: #162036;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-\[\#F7F8FA\]:hover {
+  background-color: #18233B;
+}
+
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-100\/80:hover,
+.dark .hover\:bg-slate-200:hover {
+  background-color: #1E2C49;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-200\/90,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/70,
+.dark .border-slate-300 {
+  border-color: var(--border-hairline);
+}
+
+.dark .border-slate-100,
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-soft);
+}
+
+.dark .text-slate-900,
+.dark .text-\[\#0F172A\] {
+  color: #F8FAFC;
+}
+
+.dark .text-slate-800 {
+  color: #E2E8F0;
+}
+
+.dark .text-slate-700 {
+  color: #CBD5E1;
+}
+
+.dark .text-slate-600 {
+  color: #94A3B8;
+}
+
+.dark .text-slate-500 {
+  color: #94A3B8;
+}
+
+.dark .text-slate-400 {
+  color: #64748B;
+}
+
+.dark .text-\[\#0D6E4F\] {
+  color: #34D399;
+}
+
+.dark .text-\[\#15803D\] {
+  color: #4ADE80;
+}
+
+.dark .text-\[\#B91C1C\] {
+  color: #F87171;
+}
+
+.dark .text-\[\#B45309\],
+.dark .text-\[\#92400E\] {
+  color: #FBBF24;
+}
+
+.dark .text-\[\#991B1B\],
+.dark .text-\[\#7F1D1D\] {
+  color: #FCA5A5;
+}
+
+.dark .text-amber-950 {
+  color: #FEF3C7;
+}
+
+.dark .text-emerald-900,
+.dark .text-\[\#065F46\] {
+  color: #A7F3D0;
+}
+
+.dark .bg-red-50,
+.dark .bg-red-50\/90,
+.dark .bg-red-50\/80,
+.dark .bg-red-50\/70 {
+  background-color: rgba(185, 28, 28, 0.18);
+}
+
+.dark .border-red-200,
+.dark .border-red-200\/90 {
+  border-color: rgba(248, 113, 113, 0.34);
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-50\/90,
+.dark .bg-amber-50\/80,
+.dark .bg-amber-50\/70,
+.dark .bg-amber-50\/60,
+.dark .bg-amber-50\/50,
+.dark .bg-yellow-50,
+.dark .bg-yellow-50\/90 {
+  background-color: rgba(146, 64, 14, 0.24);
+}
+
+.dark .border-amber-200,
+.dark .border-amber-200\/90,
+.dark .border-amber-200\/80 {
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/90,
+.dark .bg-emerald-50\/80,
+.dark .bg-emerald-50\/70,
+.dark .bg-emerald-50\/60,
+.dark .bg-emerald-50\/50 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.34);
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0D1528;
+  color: #F8FAFC;
+  border-color: #263554;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748B;
+}
+
+.dark .recharts-default-tooltip {
+  background-color: #0E1629 !important;
+  border-color: #2A3A5C !important;
+  color: #F8FAFC !important;
+}
+
+.dark .recharts-tooltip-label {
+  color: #F5D06F !important;
+}
+
+.dark .recharts-cartesian-grid line {
+  stroke: #1D2942 !important;
+}
+
+.dark .recharts-text {
+  fill: #94A3B8 !important;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

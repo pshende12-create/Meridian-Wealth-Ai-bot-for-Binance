@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D6E4F" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SmartInvest" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
+    <title>Smart Investment- AI Research — Automated AI Trade &amp; Investment Intelligence</title>
+    <meta name="description" content="Smart Investment- AI Research — Autonomous Smart AI Research Bot delivering profitable trade setups, multi-indicator technical charts, and global multi-asset intelligence." />
+    <meta property="og:title" content="Smart Investment- AI Research — Automated AI Trade &amp; Investment Intelligence" />
+    <meta property="og:description" content="Automated Smart AI Research Bot for global stocks, India NSE, ETFs, and crypto with detailed multi-indicator charts, Buy/Sell screener, and ready-to-act profit setups." />
+    <meta property="og:image" content="/src/assets/images/profit_desk_hero_banner_1795696796344.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="category" content="Finance, Investing, Wealth Management, Stock Market, Cryptocurrency" />
+    <meta name="keywords" content="stock market research, crypto portfolio management, wealth management, equity valuation, broker comparison, investment advisory, ETF analysis, high yield savings, institutional market intelligence" />
+    <meta name="google-adsense-account" content="ca-pub-6979541537429632" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('ai_research_user_settings_v1');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme = parsed && (parsed.theme === 'light' || parsed.theme === 'dark') ? parsed.theme : 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F7F8FA] text-[#0F172A] dark:bg-[#060913] dark:text-[#F8FAFC] antialiased selection:bg-[#D4AF37]/25 selection:text-[#F5D06F]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
